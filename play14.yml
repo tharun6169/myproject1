@@ -1,0 +1,23 @@
+---
+- name: Demonstrate Nested Dictionary Variables
+  hosts: localhost
+  gather_facts: false
+  vars:
+   server:
+     hostname: appserver01
+     network:
+      ip_address: 192.168.1.100
+      gateway: 192.168.1.1
+     storage:
+       disk: /dev/sdb
+       vg_name: datavg
+       lv_name: datalv
+  tasks:
+    - name: Display server information
+      ansible.builtin.debug:
+       msg:
+         - "Hostame: {{server.hostname}}"
+         - "IP: {{server.network.ip_address}}"
+         - "Gateway: {{server.network.gateway}}"
+         - "VG: {{server.storage.vg_name}}"
+...

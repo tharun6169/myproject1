@@ -1,0 +1,21 @@
+---
+- name: Demonstrate Task variable
+  hosts: localhost
+  gather_facts: false
+  vars:
+   pkg: nfs-untils
+  tasks:
+  - name: Task1
+    vars:
+     PKg: httpd
+    ansible.builtin.debug:
+     msg:
+      - "package is: {{pkg}}"
+     name: "{{pkg}}"
+     state: latest
+  - name: Task2
+    ansible.builtin.debug:
+     msg:
+      - "package is: {{pkg}}"
+    
+  
