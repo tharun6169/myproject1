@@ -1,7 +1,7 @@
 
 ---
 - name: install nginx
-  hosts: localhost 
+  hosts: all 
   become: true
 
   roles:
