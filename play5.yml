@@ -1,0 +1,40 @@
+---
+- name: create lvm and mount file system
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+  - name: create physical volumes 
+    community.general.lvm_pv:
+      device: /dev/sdb
+      force: yes
+      state: present
+  - name: create volume group
+    community.general.lvg:
+      vg: ansivg
+      pvs: /dev/sdb
+      pesize: 32
+  - name: create logical volume
+    community.general.lvol:
+      vg: ansivg
+      lv: ansilv
+      size: 512
+      state: present
+  - name: create filesystem
+    community.general.filesystem:
+      fstype: xfs
+      dev: /dev/ansivg/ansilv
+  - name: create mount point
+    ansible.builtin.file:
+      path: /ansimount
+      state: directory
+      mode: '0755'
+  - name: mount the filesystem
+    ansible.posix.mount:
+      path: /ansimount
+      src: /dev/ansivg/ansilv
+      fstype: xfs
+      opts: defaults
+      state: mounted
+...
+       

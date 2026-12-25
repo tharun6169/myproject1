@@ -1,0 +1,11 @@
+---
+- name: play book to download file from the given URL using get url module
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  gather_facts: false
+  tasks:
+   - name: download the kernel from repo url
+     ansible.builtin.get_url:
+      url: http://192.168.1.131:81/Baseos/package/kernel-5.14.0-503.11.1.e19_5.x86_64.rpm
+      url: 

@@ -1,0 +1,16 @@
+---
+- name: Display linux system facts
+  hosts: [naveen, muni]
+  gather_facts: true
+  tasks:
+  - name: Display hostname
+    ansible.builtin.debug:
+     msg:
+      - "Host Name: {{ansible_facts['hostname']}}"
+      - "OS: {{ansible_facts['distribution']}}"
+      - "Version: {{ansible_facts['distribution_version']}}"
+      - "Architecture: {{ansible_facts['architecture']}}"
+      - "Total Memory: {{ansible_facts['memtotal_mb']}}"
+      - "CPU Count: {{ansible_facts['processor-vcpus']}}"
+      - "OS family: {{ansible_facts['os_family']}}"
+      - "Kernal: {{ansible_facts['kernal']}}"

@@ -1,0 +1,27 @@
+---
+#A single play can have multiple plays in it.
+- name: play1
+  hosts: muni
+  become: yes
+  remote_user: ansible
+  tasks:
+  - name: Task to install samba
+    yum:
+     name: samba
+     state: latest
+#end of the play
+#second play starts below
+- name: play2
+  hosts: muni
+  become: yes
+  remote_user: ansible
+  tasks:
+  - name: Task to start samba server
+    service:
+     name: "{{item}}"
+     state: started
+     enabed: yes
+    loop:
+      - smb
+      - nmb
+#end of the second play

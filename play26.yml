@@ -1,0 +1,14 @@
+---
+- name: Demonstrate ansible custom facts
+  hosts: loccalhost
+  gather_facts: true
+  tasks:
+  - name: Display ansible custom facts
+    ansible.builtin.debug:
+     msg:
+      - "{{ansible_local.application.application.name}}"
+      - "{{ansible_local.application.application.version}}"
+      - "{{ansible_local.application.application.environ}}"
+      - "{{ansible_local.application.database.name}}"
+      - "{{ansible_local.application.application.port}}"
+...

@@ -1,0 +1,6 @@
+---
+- name: install {{pkg_name2}} package
+  ansible.builtin.dnf:
+     name: "{{pkg_name2}}"
+     state: latest
+  register: out

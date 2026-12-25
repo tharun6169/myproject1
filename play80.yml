@@ -1,0 +1,18 @@
+---
+- name: demonstrate include_vars
+  hosts: localhost
+  become: true
+  tasks:
+  - name: Task-1.This task is to fetch the variable for this playbook.
+    ansible.builtin.include/-vars: vars/packages.yml
+  - name: Task-2
+    ansible.builtin.dnf:
+     name:
+      - "{{pkg_name1}}"
+      - "{{pkg_name2}}"
+    state: latest
+  - name: service
+    ansible.builtin.service:
+      name: "{{ser_name}}"
+      state: "{{ser_state}}"
+...

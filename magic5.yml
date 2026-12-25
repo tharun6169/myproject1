@@ -1,0 +1,12 @@
+---
+- name: demo woth concatenation operator
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    app_name: payment
+    environ: production
+
+  tasks:
+  - name: combine strings
+    ansible.builtin.debug:

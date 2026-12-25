@@ -1,0 +1,17 @@
+---
+- name: demo woth concatenation operator
+  hosts: localhost
+  gather_facts: false
+  become: true
+
+  vars:
+    app_name: payment
+    environ: prod
+  task:
+  - name: create a directory
+    ansible.builtin.file:
+      path: "{{'/opt/' ~ app_name ~ '/' ~ environ}}" 
+      state: directory
+      mode: '0755'
+      owner: root
+      group: root

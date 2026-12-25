@@ -1,0 +1,15 @@
+---
+- name: Play to demonstrate copy
+  hosts: muni
+  become: true
+  gather_facts: false
+  vars:
+   fname: /etc/hosts
+   dest_dir_name: /home/ansible
+  tasks:
+   - name: Task to download(fetch) from remote server {{ansible_facts['hostname']}} local {{dest_dir_name}}
+     ansible.builin.fetch:
+      src: "{{fname}}"
+      dest: "{{dest_dir_name}}/"
+      flat: true
+... 

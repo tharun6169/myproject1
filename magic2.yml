@@ -1,0 +1,13 @@
+---
+- name:
+  hosts: all 
+  gather_facts: false
+
+  tasks:
+  - name: magic variables
+    ansible.builtin.debug:
+      msg: " I am from db or webs"
+    when: >
+       'db' in group_names
+        or 'webs'in group_names
+...

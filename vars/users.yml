@@ -1,0 +1,17 @@
+ trainees:
+    - name: lido
+      gecos: "Lido user"
+      shell: /bin/bash
+    - name: larry
+      gecos: "Larry Developer"
+      shell: /bin/csh
+    - name: curly
+      gecos: "curly Java Developers"
+      shell: /bin/cash
+    - name: sandhill
+      gecos: "Sandy TestIntegrator"
+    - name: bigbro
+      gecos: "Big Brother"
+    - name: littlej
+      gecos: "Little Bro"
+ 

@@ -1,0 +1,23 @@
+---
+- name: Play to demonstrate synchronize
+  hosts: muni
+  become: true
+  gather_facts: false
+  vars:
+    dirs: /syncs
+  tasks:
+    - name: Install rsync if it is not there
+      ansible.builtin.dnf:
+        name: rsync
+        state: present
+    - name: Create a directory if not there
+      ansible.builtin.file:
+        path: "{{ dirs }}"
+        state: directory
+        mode: '0755'
+    - name: Demonstrate synchronize module
+      ansible.posix.synchronize:
+        src: /home/ansible/playbook/
+        dest: "{{ dirs }}/"
+        mode: push
+...

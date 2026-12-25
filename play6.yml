@@ -1,0 +1,14 @@
+---
+- name: Demonstrate lineinfile module 
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  tasks:
+   - name: Disable SELINUX
+     ansible.builtin.lineinfile:
+      path: /etc/selinux/config
+      regexp: ^SELINUX=
+      line: "SELINUX=disabled"
+      backup: yes
+...

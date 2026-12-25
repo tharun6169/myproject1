@@ -1,0 +1,20 @@
+---
+- name: Demonstrate loop over disctionaries using dict2items
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  vars:
+   users:
+     users01: 2001
+     user02: 2002
+     user03: 2003
+     user04: 2004
+  tasks: 
+  - name: create users
+    ansible.builtin.user:
+      name: "{{item.key}}"
+      uid: "{{item.values}}"
+      state: present
+    loop: "{{users|dict2items}}"
+...

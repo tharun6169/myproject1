@@ -1,0 +1,8 @@
+    - name: Print the output
+      ansible.builtin.lineinfile:
+       path: /home/ansible/playbook/find_out.txt
+       line: "{{item.path}}"
+       create: true
+      loop: "{{out.files}}"
+      loop_control:
+       label: path

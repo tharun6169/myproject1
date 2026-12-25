@@ -1,0 +1,17 @@
+---
+- name: Demonstrate when condition
+  hosts: [santosh, 192.168.1.47, 192.168.1.48]
+  become: true
+  remote_user: ansible
+  tasks:
+  - name: Task to install package
+    ansible.builtin.package:
+     name: httpd
+     state: latest
+    when: ansible_facts['os_family'] == "RedHat" or ansible_facts['os_family'] == "centos"
+    name: Task to install pckage
+    ansible.builtin.package:
+     name: aapache2
+     state: latest
+    when: ansible_facts['os_family'] == "Debian" or ansible_facts['os_family']== "ubuntu"
+...

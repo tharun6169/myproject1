@@ -1,0 +1,55 @@
+---
+- name: Demonstrate handlers with apache configuration
+  hosts: muni
+  become: true
+  vars:
+    web_dir: /myweb 
+    web_index: index.html 
+    web_conf: myweb.conf 
+    port_num: 99
+
+  tasks:
+  - name: check if {{web_dir}} exists 
+    ansible.builtin.stat:
+       path: "{{web_dir}}"
+    register: out 
+  - name: create {{web_dir}} directory 
+    ansible.builtin.file:
+      path: "{{web_dir}}"
+      state: directory
+    when: not out.stat.exists
+  
+  - name: copy {{web_index}} file on {{ansible_facts['hostname']}} server 
+    ansible.builtin.copy:
+      src: "files/{{web_index}}"
+      dest: "{{web_dir}}/{{web_index}}"
+
+  - name: Task to install Apache 
+    ansible.builtin.dnf:
+       name: httpd
+       state:  present
+    notify: Start_Apache
+
+  - name: copy the apache config file 
+    ansible.builtin.copy:
+      src: "files/{{web_conf}}"
+      dest: "/etc/httpd/conf.d/{{web_conf}}"
+    notify:
+       - Restart_Apache
+       - Add_Port
+  handlers:
+  - name: Start_Apache 
+    ansible.builtin.systemd_service:
+      name: httpd 
+      state: started
+  - name: Restart_Apache 
+    ansible.builtin.systemd_service:
+      name: httpd 
+      state: restarted
+  - name: Add_Port
+    ansible.posix.firewalld:
+      port: "{{port_num}}/tcp"
+      state: enabled
+      permanent: true
+      immediate: true
+...

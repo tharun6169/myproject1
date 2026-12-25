@@ -1,0 +1,9 @@
+---
+- name: Check filesystem usage
+  hosts: localhost
+  tasks:
+  - name: Demonstrate loop
+    debug:
+     msg: "the values is {{item}}"
+    loop: [nainitha ,ka, pa]
+...

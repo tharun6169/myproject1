@@ -1,0 +1,22 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for usermanagement
+
+- name: Create Linux groups
+  ansible.builtin.group:
+    name: "{{ item }}"
+    state: present
+  loop: "{{ user_groups }}"
+
+- name: Create Linux users
+  ansible.builtin.user:
+    name: "{{ item.name }}"
+    uid: "{{ item.uid }}"
+    group: "{{ item.primary_group }}"
+    groups: "{{ item.supplementary_groups | default([]) }}"
+    append: true
+    shell: "{{ item.shell }}"
+    home: "/home/{{ item.name }}"
+    create_home: true
+    state: present
+  loop: "{{ users }}"

@@ -1,0 +1,35 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/lvm
+- name: create a pv
+  community.general.lvm_pv:
+     device: "{{device_name}}"
+     force: yes
+     state: present
+- name: craete a vg
+  community.general.lvg:
+     vg: "{{ vg_name }}"
+     pvs: "{{device_name}}"
+     pesize: "{{pe_size}}"
+- name: create a lv
+  community.general.lvol:
+     lv: "{{lv_name}}"
+     vg: "{{vg_name}}"
+     size: "{{lv_size}}"
+     state: present
+- name: create a filesystem
+  community.general.filesystem:
+     fstype: "{{fs_type}}"
+     dev: "/dev/{{vg_name}}/{{lv_name}}"
+- name: create a directory
+  ansible.builtin.file:
+    name: "{{mnt}}"
+    state: directory
+    mode: '0755'
+- name: mount in filesystem
+  ansible.posix.mount:
+    src: "/dev/{{vg_name}}/{{lv_name}}"
+    path: "{{mnt}}"
+    fstype: "{{fs_type}}"
+    opts: defaults
+    state: mounted

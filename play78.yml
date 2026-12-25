@@ -1,0 +1,20 @@
+---
+- name: Demonstrate staat module
+  hosts: localhost
+  become: true
+  vars:
+   fname: c/etc/passwd
+  tasks:
+  - name: task to stat a file
+    ansible.builtin.stat:
+       path: "{{fname}}"
+    register: out
+  - name: print a stat
+    ansible.builtin.debug:
+      msg: "file{{fname}} Exist"
+    when: out.stat.exists
+  - name: print a stat
+    ansible.builtin.debug:
+      msg: "file {{fname}} DOES NOT EXIST"
+    when: not out.stat.exists
+...

@@ -1,0 +1,28 @@
+---
+- name: Demonstrate find module
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  vars:
+    f_type: file
+    search_dir: /home
+    f_pattern: "play1*.yml"
+    recursion: true
+
+  tasks:
+    - name: Search for files
+      ansible.builtin.find:
+        paths: "{{ search_dir }}"
+        patterns: "{{ f_pattern }}"
+        file_type: "{{ f_type }}"
+        recurse: "{{ recursion }}"
+      register: out
+    - name: Print the output
+      lineinfile:
+       path: /home/ansible/olabooks/find_out.txt
+       line: "{{item.path}}"
+      loop: "{{out.files}}"
+      loop_control:
+       label: path
+...

@@ -1,0 +1,13 @@
+---
+- name: Demonstrate lineinfile module
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root 
+  tasks:
+  - name: Task  create a file with a line
+    ansible.builtin.lineinfile:
+      path: /home/ansible/test.txt
+      line: "I am tharun"
+      create: true
+...

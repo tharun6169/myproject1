@@ -1,0 +1,22 @@
+---
+- name: Play to demonstrate assert module
+  hosts: localhost
+  gather_facts: true
+  become: true
+  vars:
+    environ: prod
+    server_count: 5
+
+  tasks:
+    - name: Variable condition
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['memtotal_mb'] == 3658
+          - ansible_facts['processor_vcpus'] >== 1
+        success_msg: "All deployment requirements passed"
+        fail_msg: "Deployment requirements failed"
+    - name: Package installation
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+...

@@ -1,0 +1,14 @@
+---
+- name: Using range in loop
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create app directories
+      ansible.builtin.file:
+        path: "/opt/app{{ item }}"
+        state: directory
+        mode: '0755'
+      loop: "{{ range(1, 9) | list }}"
+...

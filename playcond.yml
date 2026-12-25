@@ -1,0 +1,18 @@
+
+---
+- name: Demonstrate when condition
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+    environ: production
+  tasks:
+    - name: Execute production task
+      ansible.builtin.debug:
+        msg: "This is a production environment"
+      when: environ == 'production'
+    - name: Execute non-production task
+      ansible.builtin.debug:
+        msg: "This is a non-production environment"
+      when: environ == 'non-production'
+...

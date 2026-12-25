@@ -1,0 +1,18 @@
+    
+---
+- name: Demonstrate Registered Variable
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Task1
+      ansible.builtin.file:
+        path: /tmp/testfile
+        state: touch
+      register: myvar
+    - name: Task2
+      ansible.builtin.debug:
+        msg:
+          - "{{myvar}}"
+...

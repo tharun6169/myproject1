@@ -1,0 +1,16 @@
+---
+- name: Install Package and start the service using include_vars a                                                                     nd include_tasks
+#This increase the play modularity. Taks defined outside the play                                                                      can be referenced or called by main plays.
+  hosts: localhost
+  become: true
+  tasks:
+   - name: Include Variables
+     ansible.builtin.include_vars: vars/packages.yml
+   - name: Include Task to install the package
+     ansible.builtin.include_tasks: tasks/install_package.yml
+   - name: print it
+     ansible.builtin.debug:
+      var: out
+   - name: Include Task to start the service
+     ansible.builtin.include_tasks: tasks/start_service.yml
+...

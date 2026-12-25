@@ -1,0 +1,23 @@
+---
+- name: Play to demonstrate assert module
+  hosts: localhost
+  gather_facts: true
+  become: true
+ 
+  tasks:
+    - name: Variable conditions
+      ansible.builtin.command: systemctl is-active httpd
+      register: out 
+      changed_when: false 
+      failed_when: false 
+
+    - name: validate condition 
+      ansible.builtin.assert: 
+       that: 
+         - out.stdout == 'active'
+         - out.rc == 0 
+       success_msg: "Is_active" 
+       fail_msg: "Is not active" 
+...      
+
+      

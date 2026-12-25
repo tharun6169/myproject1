@@ -1,0 +1,13 @@
+---
+- name: call the script from shell module
+  hosts: [192.168.1.31,192.168.1.32]
+  becomes: true
+  tasks:
+  - name: push script to remote server 
+    copy: 
+      src: myscript.sh
+      dest: /tmp/myscript.sh
+      mode: '0555'
+  - name: shell module to execute a script
+    shell: /tmp/myscript.sh
+...

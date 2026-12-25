@@ -1,0 +1,13 @@
+---
+- name: check supported os
+  hosts: all
+  become: true
+  gather_facts: true
+
+  tasks:
+  - name: check if the host is having supported os.
+    ansible.builtin.debug:
+     msg: "supported Linux Distribution"
+    when: >
+     ansible_facts['distribution'] == 'centos'
+     or ansible_facts['distribution'] == 'ubuntu'

@@ -1,0 +1,14 @@
+---
+- name: Demonstrate variables in ansible playbook
+  hosts: localhost
+  vars_files:
+  - vars/info.yml
+  tasks:
+   - name: print vars
+     debug:
+       msg: "variables are city: {{city}}, country: {{india}}, state: {{state}}"
+...
+      
+
+
+

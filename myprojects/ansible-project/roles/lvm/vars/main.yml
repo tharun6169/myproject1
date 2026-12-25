@@ -1,0 +1,12 @@
+#SPDX-License-Identifier: MIT-0
+---
+# vars file for roles/lvm
+  
+
+device_name: /dev/sdc
+vg_name: fsvg
+pe_size: 16
+lv_name: fslv
+lv_size: 256
+fs_type: xfs
+mnt: /fs01

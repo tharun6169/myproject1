@@ -1,0 +1,14 @@
+---
+- name: Demonstrate Ansible lookup plugin
+ # We read file content using lookup plugin
+  hosts: localhost
+  gather_facts: false
+  vars:
+    myoutput: "{{ lookup('file', '/etc/passwd') }}"
+  # myoutput variable stores entire /etc/passwd content
+  tasks:
+    - name: Task to print the file content
+      ansible.builtin.debug:
+        var: myoutput
+# File is read above using lookup plugin
+...

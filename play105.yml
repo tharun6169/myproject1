@@ -1,0 +1,7 @@
+---
+- name: Create required groups
+  ansible.builtin.group:
+   name: "{{item.name}}"
+   gid: "{{item.gid}}"
+   state: present
+  loop:

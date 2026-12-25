@@ -1,0 +1,17 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for lvm
+---
+- name: Install LVM package
+  ansible.builtin.dnf:
+    name: lvm2
+    state: present
+
+- name: Check physical volumes
+  ansible.builtin.command: pvs
+  register: pv_info
+  changed_when: false
+
+- name: Display physical volumes
+  ansible.builtin.debug:
+    var: pv_info.stdout
