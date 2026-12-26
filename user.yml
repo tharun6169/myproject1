@@ -1,0 +1,16 @@
+---
+- name: Create Linux Users
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create users
+      ansible.builtin.user:
+        name: "{{ item }}"
+        state: present
+        create_home: true
+      loop:
+        - nanda
+        - rahul
+        - kiran
+        - kumar

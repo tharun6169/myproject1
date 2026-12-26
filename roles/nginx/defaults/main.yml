@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT-0
+---
+# defaults file for role/nginx
+nginx_package: nginx
+nginx_service: nginx
+nginx_port: 80
+nginx_document_root: /usr/share/nginx/html
