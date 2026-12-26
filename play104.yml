@@ -1,0 +1,46 @@
+---
+  rhel_groups:
+- name: cloudadmins
+  gid: 3001
+-name: appteam
+  gid: 3003
+
+  rhel_users:
+   - name: cloudadmin
+     uid: 4001
+     primary_groups: cloudadmins
+     groups:
+      - wheel
+     shell: /bin/bash
+     home: /home/cloudadmin
+     create_home: yes
+     state: present
+     password_lock: true
+     ssh_keys:
+     -  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAYTR6WaoMigPo8GLDG5Y3BNwlJ8PbPos1V02c+U05JO lenovo@DESKTOP-BEQHP0N"
+
+   - name: appuser
+     uid: 4002
+     primary_groups: appteam
+     groups: []
+     shell: /bin/bash
+     home: /home/appuser
+     create_home: true
+     state: present
+     password_lock: true
+     ssh_keys:
+     -  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAYTR6WaoMigPo8GLDG5Y3BNwlJ8PbPos1V02c+U05JO lenovo@DESKTOP-BEQHP0N"
+  
+   - name: svc_backup
+     uid: 4003
+     primary_groups: backupteam
+     groups: []
+     shell: /bin/bash
+     home: /home/lib/svc_backup
+     create_home: yes
+     state: present
+     password_lock: true
+     ssh_keys:
+     -  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAYTR6WaoMigPo8GLDG5Y3BNwlJ8PbPos1V02c+U05JO lenovo@DESKTOP-BEQHP0N"
+  
+      

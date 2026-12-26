@@ -1,0 +1,10 @@
+---
+- name: configure sudo permissions
+  ansible.builtin.template:
+   src: sudoers.j2
+   dest: "{{ rhel_sudo_directory }}/90-{{ item.name }}"
+   owner: root
+   group: root
+   mode: '0400'
+  loop: "{{ rhel_users | rejectattr()}}"
+  

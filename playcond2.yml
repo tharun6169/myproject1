@@ -1,0 +1,10 @@
+---
+- name: when demo1
+  hosts: localhost
+  become: true
+  tasks:
+  - name: check cpu
+    ansible.builtin.debug:
+     msg: "server is atleast 1 cpu"
+    when:  ansible_facts['processor_vcpus'] >= 1
+...

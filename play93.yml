@@ -1,0 +1,24 @@
+---
+- name: play to mount dvd
+  hosts: localhost
+  become: true
+  tasks:
+  - name: mount dvd using mount module
+    ansible.builtin.mount:
+      src: /dev/sr0
+      path: /mnt
+      opts: ro #options read only as it is dvd
+      fstype: iso9660 #mounted will add entry in /etc/fstab and then mounted
+      state: mounted
+       #mounted will add entry in /etc/fstab and then mounted
+                    #absent will unmount and remove the entry from /etc/stab
+                    #unmounted will only unmount the fs but not remove enntry from /etc/fstab
+                    #present will just mount the mount point but add the entry in /etc/fstab
+  - name: verify the mounts
+    ansible.builtin.command:
+       cmd: "df -h"
+    register: out
+  - name: print the output
+    ansible.builtin.debug:
+       msg: "{{out.stdout_lines}}"
+...

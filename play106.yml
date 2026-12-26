@@ -1,0 +1,29 @@
+---
+- name: user mgt
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+- name: Include variables
+  ansible.builtin.include-vars: vars/users.yml
+- name: create group
+  ansible.builtin.import_tasks:
+   file: tasks/groups.yml
+- name: create users
+  ansible.builtin.import_tasks:
+   file: tasks/users.yml
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+;

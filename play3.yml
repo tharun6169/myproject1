@@ -1,0 +1,16 @@
+---
+- name: play to copy a file in the remote server with some content
+  hosts: [santhosh, naveen]
+  gather_facts: false
+  become: true
+  remote_user: ansible
+  become_user: root
+  tasks:
+  - name: create  a file with some conent
+    copy:
+     dest: /etc/control.txt
+     content: "Hi there... this content is written from control node"
+     owner: root
+     group: root
+     mode: '0644'
+...

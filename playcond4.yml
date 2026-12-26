@@ -1,0 +1,20 @@
+---
+- name: Arithmatic operators
+  hosts: localhost
+  gather_facts: false
+
+  vars:
+   a: 10
+   b: 3
+  tasks:
+  - name: perform calculations
+    ansible.builtin.debug:
+      msg:
+       -  "Addition: {{a + b}}"
+       -  "Substraction: {{a - b}}"
+       -  "Multiplication: {{a * b}}"
+       -  "Division: {{a/ b}}"
+       -  "Floor Division: {{ a // b }}"
+       -  "Modulus: {{ a % b }}"
+       -  "power: {{ a ** b }}"
+...

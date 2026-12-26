@@ -1,0 +1,14 @@
+---
+- name: Demonstrate find module
+  hosts: localhost
+  become: true
+  tasks:
+  - name: include the vars
+    ansible.builtin.include_vars:
+     file: vars/find_vars.yml
+  - name: include the vars
+    ansible.builtin.include_tasks:
+     file: tasks/s_find.yml
+  - name: include the vars
+    ansible.builtin.include_tasks:
+     file: tasks/s_line.yml

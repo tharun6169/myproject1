@@ -1,0 +1,32 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for usermanagement
+# Groups to create
+user_groups:
+  - developers
+  - devops
+  - admins
+  - testers
+
+# Users to create
+users:
+  - name: rahul
+    uid: 2121
+    primary_group: developers
+    supplementary_groups:
+      - devops
+    shell: /bin/bash
+
+  - name: rohit
+    uid: 2122
+    primary_group: devops
+    supplementary_groups:
+      - admins
+      - testers
+    shell: /bin/bash
+
+  - name: john
+    uid: 2123
+    primary_group: testers
+    supplementary_groups: []
+    shell: /bin/sh

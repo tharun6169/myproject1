@@ -1,0 +1,21 @@
+---
+- name: check supported os
+  hosts: all
+  become: true
+  gather_facts: true
+  
+  tasks:
+  - name: chceck if the host is having supported os
+    ansible.builtin.dnf:
+       name: nginx
+       state: latest
+    when: environ in [ 'production']
+  - name: check if the host is having supported os
+    ansible.builtin.dnf:
+       name: nano
+       state: latest
+    when: environ in ['develop', 'test']
+...
+    
+    
+    

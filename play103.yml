@@ -1,0 +1,13 @@
+---
+- name: Demonstrate authorized_key module
+  hosts: localhost
+  become: true
+  
+  vars_files:
+   - vars/users.yml
+
+  tasks:
+  - name: task to create user
+    user:
+     name: "{{item}}"
+    loop: "{uconfig}"

@@ -1,0 +1,11 @@
+/home/ansible/playbook/play1.yml
+/home/ansible/playbook/play14.yml
+/home/ansible/playbook/play15.yml
+/home/ansible/playbook/play16.yml
+/home/ansible/playbook/play18.yml
+/home/ansible/test/play1.yml
+/home/ansible/myproject1/play14.yml
+/home/ansible/myproject1/play15.yml
+/home/ansible/myproject1/play16.yml
+/home/ansible/myproject1/play18.yml
+/home/ansible/myproject1/play1.yml

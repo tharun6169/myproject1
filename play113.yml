@@ -1,0 +1,14 @@
+---
+- name: Demonstrate pause module
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Pause execution for 20 seconds
+      ansible.builtin.pause:
+        seconds: 20
+
+    - name: Continue execution
+      ansible.builtin.debug:
+        msg: "Execution resumed after 20 seconds"
+...

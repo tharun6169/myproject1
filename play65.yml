@@ -1,0 +1,22 @@
+---
+- name: Play to demonstrate copy
+  hosts: muni
+  become: true
+  gather_facts: false
+  vars:
+    fname: /home/ansible/names.txt
+    dest_dir_name: /opt/ansible
+  tasks:
+    - name: Create directory if it does not exist
+      ansible.builtin.file:
+        path: "{{ dest_dir_name }}"
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+    - name: Copy {{ fname }} to destination directory
+      ansible.builtin.copy:
+        src: "{{ fname }}"
+        dest: "{{ dest_dir_name }}/"
+        backup: yes
+...

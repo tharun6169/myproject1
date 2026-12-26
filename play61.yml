@@ -1,0 +1,14 @@
+---
+- name: play to demonstrate archive
+  hosts: [192.168.1.44]
+  become: true
+  tasks:
+   - name: Task to archeive remote server /etc
+     ansible.builtin.archive:
+      path: /etc
+      dest: /tmp/etc_archive.tar.gz
+      format: gz
+      owner: ansible
+      group: ansible
+      mode: 0600
+...

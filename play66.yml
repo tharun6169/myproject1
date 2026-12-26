@@ -1,0 +1,23 @@
+---
+- name: Play to demonstrate copy
+  hosts: muni
+  become: true
+  gather_facts: false
+  vars:
+    fname: /home/ansible/names.txt
+    dest_dir_name: /opt/servers
+  tasks:
+    - name: Create directory on remote
+      ansible.builtin.file:
+        path: "{{ dest_dir_name }}"
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+    - name: Copy {{ fname }} from local server {{ansible_hostname}}'s {{dest_sir_name}}
+      ansible.builtin.copy:
+        src: "{{ fname }}"
+        dest: "{{ dest_dir_name }}/"
+        remote_src: yes
+        backup: yes
+...

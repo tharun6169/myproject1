@@ -1,0 +1,15 @@
+---
+- name: Check filesystem usage
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Check kernel version
+      ansible.builtin.command: uname -r
+      register: out
+      changed_when: false
+    - name: print variable
+      variable.builtin.debug:
+        var: out
+...
+        

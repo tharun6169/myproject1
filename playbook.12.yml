@@ -1,0 +1,17 @@
+---
+- name: Demonstrate lineinfile module
+  hosts: localhost  
+  become: true
+  remote_user: ansible
+  become_user: root
+  vars:
+     frame: /home/ansible/name.txt
+  tasks:
+  - name: " using lineinlife module for {{fname} will be effected"
+    ansible.builtin.lineinfile:
+      path: "{{frame}}"
+      linebefore: ^tharun
+      line: naveen"
+      backup: yes
+...
+    

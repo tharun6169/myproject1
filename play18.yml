@@ -1,0 +1,10 @@
+---
+- name: demonstrate group vars
+  hosts: web
+  become: true
+  gather_facts: false
+  tasks:
+    - name: create a group vars
+      ansible.builtin.debug:
+        msg: "username is uname: {{uname}}"
+...

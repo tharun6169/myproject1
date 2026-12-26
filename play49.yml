@@ -1,0 +1,28 @@
+---
+- name: Play to create multiple users with loop control
+  hosts: all
+  become: true
+  remote_user: ansible
+  gather_facts: false
+
+  vars:
+    trainees:
+      - lidol
+      - larry1
+      - curly1
+      - sandhi111
+      - littlej1
+  vars_prompt:
+    - name: pass
+      prompt: "Enter the default password for users"
+      private: yes
+  tasks:
+    - name: Create users with loop structure
+      ansible.builtin.user:
+        name: "{{ username }}"
+        password: "{{ pass | password_hash('sha512') }}"
+        state: present
+      loop: "{{ trainees }}"
+      loop_control:
+        loop_var: username
+        pause: 2

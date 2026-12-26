@@ -1,0 +1,16 @@
+---
+- name: play to demonstrate loop control structure in ansible
+  hosts: localhost
+
+  vars:
+   pkgs:
+    - httpd
+    - vim
+    - wget
+    - nfs-utils
+  tasks:
+  - name: Demonstrate loop 
+    debug:
+     msg: "{{item}}"
+    loop: "{{pkgs}}"
+    

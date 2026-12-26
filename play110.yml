@@ -1,0 +1,17 @@
+---
+- name: Play to demonstrate pause module
+  hosts: localhost
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Display message before waiting
+      ansible.builtin.debug:
+        msg: "Hello there... you are about to wait for 30 seconds"
+    - name: Wait for 30 seconds
+      ansible.builtin.wait_for:
+        seconds: 30
+    - name: Display message after waiting
+      ansible.builtin.debug:
+        msg: " Hello You waited for 30 seconds"
+#In ansible, you can use the ansible.builtin.wait_for module to pause playbook

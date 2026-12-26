@@ -1,0 +1,16 @@
+---
+- name: Create or update local users
+  ansible.builtin.user:
+   name: "{{ item.name }}"
+   uid: "{{ item.uid }}"
+   group: "{{ item.primary_group }}"
+   groups: "{{ item.groups | default([]) }}"
+   append: false
+   shell: "{{ item.shell}}"
+   home: "{{ item.home | default('/home/' ~ item.name) }}"
+   create_home: "{{ item.create_home | default(true) }}"
+   password_lock: "{{ item.password_lock | default (true) }}"
+   state: "{{ item.state }}"
+  loop: "{{ rhel_users }}"
+  loop_control: 
+   label: "{{ item.name }}"

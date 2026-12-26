@@ -1,0 +1,8 @@
+
+---
+- name: install nginx
+  hosts: localhost 
+  become: true
+
+  roles:
+   - lvm

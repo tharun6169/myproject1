@@ -1,0 +1,17 @@
+---
+- name: Configure firewall service
+  hosts: all
+  become: true
+  remote_user: ansible
+  gather_facts: false
+
+  vars:
+    http_port: 9091
+
+  tasks:
+    - name: Add firewall port {{ http_port }}
+      ansible.posix.firewalld:
+        port: "{{ http_port }}/tcp"
+        permanent: true
+        immediate: true
+        state: enabled

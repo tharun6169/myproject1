@@ -1,0 +1,7 @@
+---
+- name: Create users on remote servers
+  ansible.builtin.user:
+    name: "{{ item }}"
+    state: present
+    create_home: true
+  loop: "{{ users_list }}"

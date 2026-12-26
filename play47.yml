@@ -1,0 +1,35 @@
+---
+- name: Play to create multiple users with loop control
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  vars_files:
+    - vars/users.yml
+    - vars/password.yml
+  tasks:
+   - name: create users with loop structure
+     ansible.builtin.user:
+        name: "{{item.name}}"
+        comment: "{{item.gecos}}"
+        shell: "{{item.shell|default('/bin/bash')}}"
+        password: "{{ pass | password_hash('sha512') }}"
+        state: present
+     loop: "{{ trainees }}"
+     when: item.status == 'active'
+   - name: deleting users with loop structure
+     ansible.builtin.user:
+        name: "{{item.name}}"
+        comment: "{{item.gecos}}"
+        shell: "{{item.shell|default('/bin/bash')}}"
+        password: "{{ pass | password_hash('sha512') }}"
+        state: absent
+     loop: "{{ trainees }}"
+     when: item.status == 'inactive'
+   - name: deleting home directory
+     ansible.builtin.command:
+      cmd :  rm -rf /home/"{{item.name}}"
+     loop: "{{trainees}}"
+     when: item.status == 'inactive'
+...
+
+  

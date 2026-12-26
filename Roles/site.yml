@@ -1,0 +1,7 @@
+---
+- name: Test User Management Role
+  hosts: localhost
+  become: true
+
+  roles:
+    - usermanagement

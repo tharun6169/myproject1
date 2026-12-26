@@ -1,0 +1,21 @@
+---
+- name: Demonstrate lineinfile module 
+  hosts: localhost
+  become: true
+  remote_user: ansible
+  become_user: root
+  vars:
+   class: ansible
+   class: linux
+   class: python
+   tasks:
+   - name: ansible.built.debug:
+      msg: "I am atteding {{class}} class
+      msg: "{{class}}"
+
+    
+    
+    
+  
+    
+      

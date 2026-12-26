@@ -1,0 +1,36 @@
+--- 
+- name: Demonstrate a user module 
+  hosts: localhost
+  become: true
+  gather_facts: false 
+  vars_files:
+     - vars/passwords.yml
+     - vars/myorg_user.yml
+  tasks:
+  - name: create a group 
+    ansible.builtin.group:
+       name: "{{item.job}}"
+       state: present 
+    loop: "{{ users }}"
+  - name: create a user  
+    ansible.builtin.user:
+       name: "{{item.name}}"
+       state: present 
+       groups: "dev"
+       password: "{{passes | password_hash('sha512')}}"
+       append: true
+       update_password: on_create
+    loop: "{{users}}"
+    when: item.job == 'developer'
+  - name: create a user  
+    ansible.builtin.user:
+       name: "{{item.name}}"
+       state: present 
+       groups: "devops"
+       password: "{{passes | password_hash('sha512')}}"
+       append: true
+       update_password: on_create
+    loop: "{{users}}"
+    when: item.job == 'devops'
+
+...

@@ -1,0 +1,15 @@
+---
+- name: Demonstrate magic variable
+  hosts: sapprod
+  tasks:
+  - name: print the hostgroup
+    debug:
+      var: groups
+  - name: print the host_names
+    debug:
+  - name: print the inventory_hostname
+    debug:
+      var: inventory_hostname
+  - name: print magic variables
+    debug:
+      var: hostvars

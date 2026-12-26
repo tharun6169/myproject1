@@ -1,0 +1,23 @@
+---
+- name: configure RHEL 9
+  hosts: all
+  become: true
+  gather_facts: true
+
+  tasks:
+  - name: Install Apache on RHEL 9
+    ansible.builtin.dnf:
+     name: httpd
+     state: present
+    when:
+     - ansible_facts['distribution'] == 'RedHat'
+     - ansible_facts['distribution_major_version'] == '9'
+#Notice that there are two conditions
+#when:
+#  - condition1
+#  - condition2
+#when multiple conditions are listed under when, Ansible treats them as a logical AND.
+#the above equivalent to:
+#when: >
+#  ansible_facts['distributin'] == 'RedHat'
+#  and ansible_facts['distribution_major_version'] == '9'

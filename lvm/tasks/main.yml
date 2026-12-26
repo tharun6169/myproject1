@@ -1,0 +1,39 @@
+---
+- name: Check disk availability
+  ansible.builtin.command: lsblk -ndo NAME
+  register: disk_list
+  changed_when: false
+
+- name: Create PV on new disk
+  community.general.lvg:
+    pvs: /dev/sdb
+    vg: ansivg01
+    state: present
+  when: "'sdb' in disk_list.stdout_lines"
+
+- name: Create logical volume
+  community.general.lvol:
+    vg: ansivg01
+    lv: ansilv01
+    size: 500m
+    state: present
+  when: "'sdb' in disk_list.stdout_lines"
+
+- name: Create filesystem
+  community.general.filesystem:
+    fstype: xfs
+    dev: /dev/ansivg01/ansilv01
+  when: "'sdb' in disk_list.stdout_lines"
+
+- name: Create mount directory
+  ansible.builtin.file:
+    path: /ansimount01
+    state: directory
+
+- name: Mount logical volume
+  ansible.posix.mount:
+    path: /ansimount01
+    src: /dev/ansivg01/ansilv01
+    fstype: xfs
+    state: mounted
+  when: "'sdb' in disk_list.stdout_lines"

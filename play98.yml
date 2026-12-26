@@ -1,0 +1,12 @@
+---
+- name: jinja2 Demo - using for for loop in jinja2 template
+  hosts: localhost
+  become: true
+  var_files:
+   - user_list.yml
+  tasks:
+  - name: Take the userlist in to a text file
+    ansible.builtin.template:
+       src: user_list.j2
+       dest: files/user_list.txt
+...

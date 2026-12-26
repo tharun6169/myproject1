@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: MIT-0
+---
+# tasks file for role/nginx
+- name: Deploy NGINX configuration
+  ansible.builtin.template:
+   src: nginx.conf.j2
+   dest: /etc/nginx/nginx.conf
+   owner: root
+   group: root
+   mode: '0644'
+  notify: Restart_nginx
+
+- name: Deploy the website
+  ansible.builtin.copy:
+   src: index.html
+   dest: "{{ nginx_document_root }}/index.html"
+   owner: root
+   group: root
+   mode: '0644'
+
+- name: Start_nginx
+  ansible.builtin.systemd_service:
+   name: "{{ nginx_service }}"
+   state: started
+   enabled: true

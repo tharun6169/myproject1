@@ -1,0 +1,22 @@
+---
+- name: Play to demonstrate unarchive
+  hosts: muni
+  become: true
+  gather_facts: false
+  vars:
+   fname: names.txt
+   dest_dir_name: /opt/ansible
+  tasks:
+  - name: create dir if it does not exist
+    ansible.builtin.file:
+     path: "{{dest_dir_name}}"
+     state: directory
+     owner: root
+     group: root
+     mode: '0755'
+  - name: Task to copy {{fname}} from local server {{ansible_hostname}}'s {{dest_dir_name}}
+    copy:
+      src: "{{fname}}
+      dest: "{{dest_dir_name}}"
+      backup: yes
+...
